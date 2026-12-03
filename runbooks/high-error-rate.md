@@ -8,3 +8,7 @@ Prometheus saw more than 2% HTTP 5xx responses for a minute while the app was re
 4. Reset the lab fault with `curl -fsS -X POST 'http://localhost:8000/chaos?error_rate=0'`. Keep traffic flowing and watch `docker compose logs --tail=20 webhook` for `[RESOLVED] HighErrorRate` as the evaluation window clears.
 
 If errors persist with the fault off, contact the app owner with the start time, route and one request ID. Ask the database owner to check the dependency if the logs still show timeouts.
+
+## HighLatencyP95
+
+If the latency alert links here, open **p95 by route** and check which route went over 0.5 s. Use `{service="lab14-app"} | json | duration_ms > 500` in Loki to compare individual requests. Reset the lab delay with `curl -fsS -X POST 'http://localhost:8000/chaos?slow_ms=0'`. If p95 stays elevated with the delay off, send the app owner the route and a sample request ID.
